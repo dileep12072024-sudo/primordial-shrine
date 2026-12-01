@@ -45,7 +45,9 @@ const fragmentShader = `
   }
   void main() {
     vec3 base = texture2D(portrait, portraitUv).rgb;
-    if(opening>.00001 && portraitUv.y<.398 && portraitUv.y>.051 && abs(portraitUv.x-.51)<.34){
+    // Keep all neighbouring fragments on the same sampling path so texture derivatives
+    // stay defined across the silhouette on mobile GPUs.
+    if(opening>.00001){
       vec3 composed=texture2D(cleanCloth,portraitUv).rgb;
       for(int j=0;j<2;j++){
         float side=j==0?-1.:1.;
