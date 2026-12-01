@@ -11,3 +11,15 @@
 .review-tools summary { cursor:pointer; }
 .review-status { position:absolute; bottom:1rem; color:white; }
 @media(prefers-reduced-motion:reduce) { .portrait-track { height:100svh; } }
+
+.play-gesture {position:absolute;bottom:max(.8rem,env(safe-area-inset-bottom));right:1rem;background:#171717d9;color:#eee;border:1px solid #48484b;border-radius:5px;padding:.4rem .75rem;font:inherit;font-size:.85rem;cursor:pointer}
+.review-picker .remember-portrait {margin-top:1.2rem;display:flex;align-items:center;font-size:.85rem}
+.review-picker { width:min(100%,38rem); padding:clamp(1.5rem,5vw,3.5rem); border-top:1px solid #67676b; }
+.review-picker h1 { font-family:Georgia,'Times New Roman',serif; font-weight:400; max-width:8em; font-size:clamp(3.25rem,8vw,5.6rem); letter-spacing:-.065em; }
+.review-picker p { max-width:34ch; margin:1.1rem 0 1.8rem; }
+.review-picker label:not(.remember-portrait) { color:#eeedef; font-weight:550; }
+.review-picker input[type=file] { box-sizing:border-box; max-width:100%; padding:10px; border:1px solid #4c4b4f; background:#141416; border-radius:6px; }
+.review-picker input::file-selector-button { background:#dddde0; color:#171719; border:0; margin-right:12px; font-weight:600; }
+.review-picker input:focus-visible,.review-tools button:focus-visible,.play-gesture:focus-visible { outline:2px solid white; outline-offset:4px; }
+.review-picker input[type=checkbox] { accent-color:silver; }
+@media (max-height:510px) { .review-picker { padding:1rem; } .review-picker h1 { font-size:2.75rem; } }

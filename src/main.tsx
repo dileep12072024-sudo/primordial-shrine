@@ -9,7 +9,7 @@ const Scene = lazy(() => import('./Scene'))
 class RendererBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
-  render() { return this.state.failed ? <span className="sr">3D rendering unavailable.</span> : this.props.children }
+  render() { return this.state.failed ? <span className="review-status">3D rendering unavailable. Enable WebGL or open the private video preview.</span> : this.props.children }
 }
 
 function Shrine() {
@@ -25,7 +25,7 @@ function Shrine() {
     </div>
   </main>
 }
-const reviewingPortrait = new URLSearchParams(location.search).get('review') === 'portrait'
+const reviewingPortrait = new URLSearchParams(location.search).get('review') !== 'foundation'
 createRoot(document.getElementById('root')!).render(reviewingPortrait
-  ? <RendererBoundary><Suspense fallback={null}><PortraitReview /></Suspense></RendererBoundary>
+  ? <RendererBoundary><Suspense fallback={<p role="status">Opening Primordial Shrine…</p>}><PortraitReview /></Suspense></RendererBoundary>
   : <Shrine />)

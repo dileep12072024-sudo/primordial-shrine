@@ -19,7 +19,7 @@ The phase preview is deployed from main by the Pages workflow. Relative build UR
 
 ## Phase 02B private portrait review
 
-Append `?review=portrait` to the existing Shrine URL and select the approved square original on your device. The review opens with the chest-level hand sign. Scroll to the lowered head, or use the browser’s keyboard scrolling. Reduced motion displays the whole portrait. The viewer decodes the selected image in tab memory and releases its object URL on close. Originals and derived captures belong outside public Git checkouts.
+Open the standard Shrine URL and select the approved square original on your device. The optional Remember setting stores it in this browser profile so refreshing replays the sequence. Close portrait removes the stored file. The opening plays once: a fixed camera holds on separated fingers, the thumbs settle, then the upper fingertips meet. The camera pulls back to the bowed head. Pause or scroll to take control. Scroll to the lowered head, or use the browser’s keyboard scrolling. Reduced motion displays the whole portrait. The viewer decodes and composites the selected image locally and releases its object URL on close. Originals and derived captures belong outside public Git checkouts.
 
 This review projects one portrait onto a depth surface with a perspective camera. Its movement is deliberately small because a front image does not contain hidden surfaces. Facial light and visible hand contacts come from the portrait. A matching articulated model and an original voice recording are required for release, turn and voice-synchronized eye animation. The nine-view collage is exploratory.
 

@@ -28,7 +28,7 @@ async function run() {
       })
       p.on('response',r => { if(r.status()>=400) issues.push(String(r.status())+' '+new URL(r.url()).pathname) })
       const url = new URL(preview)
-      url.searchParams.set('review','portrait')
+      url.searchParams.set('review','portrait');url.searchParams.set('play','manual')
       await p.goto(url.href)
       await p.getByLabel('Primary portrait').setInputFiles(portrait)
       await p.locator('canvas[data-engine]').waitFor()
@@ -37,7 +37,7 @@ async function run() {
         await p.evaluate(n=>scrollTo(0, n*(document.documentElement.scrollHeight-innerHeight)),n)
         await p.waitForFunction(n=>Math.abs(Number(document.querySelector('.review-aperture').dataset.position)-n)<.002,n)
         await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
-        const shot = await p.locator('.review-aperture').screenshot({style:'.review-tools{visibility:hidden}'})
+        const shot = await p.locator('.review-aperture').screenshot({style:'.review-tools,.play-gesture{visibility:hidden}'})
         assert.ok(shot.length>12000,'Expected visible portrait texture')
         if (frames.has(n)) assert.ok(shot.equals(frames.get(n)),device+' reverse scroll changed pixels')
         else {
@@ -46,11 +46,11 @@ async function run() {
         }
       }
       await p.waitForTimeout(350)
-      assert.ok((await p.locator('.review-aperture').screenshot({style:'.review-tools{visibility:hidden}'})).equals(frames.get(0)),device+' stationary frame changed')
+      assert.ok((await p.locator('.review-aperture').screenshot({style:'.review-tools,.play-gesture{visibility:hidden}'})).equals(frames.get(0)),device+' stationary frame changed')
       await p.emulateMedia({reducedMotion:'reduce'})
       await p.locator('[data-position="fixed"]').waitFor()
       assert.ok(await p.evaluate(()=>innerHeight===document.documentElement.scrollHeight))
-      const reduced = await p.locator('.review-aperture').screenshot({style:'.review-tools{visibility:hidden}'})
+      const reduced = await p.locator('.review-aperture').screenshot({style:'.review-tools,.play-gesture{visibility:hidden}'})
       assert.ok(reduced.equals(frames.get(1)),device+' reduced view differs from whole portrait')
       await p.locator('summary').click()
       await p.getByRole('button',{name:'Close portrait'}).click()
