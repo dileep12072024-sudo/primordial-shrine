@@ -4,6 +4,7 @@ import { OpeningAudio } from './OpeningAudio'
 import { useScrollTimeline } from './useScrollTimeline'
 import './style.css'
 
+const PortraitReview = lazy(() => import('./review/PortraitReview'))
 const Scene = lazy(() => import('./Scene'))
 class RendererBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
@@ -24,4 +25,7 @@ function Shrine() {
     </div>
   </main>
 }
-createRoot(document.getElementById('root')!).render(<Shrine />)
+const reviewingPortrait = new URLSearchParams(location.search).get('review') === 'portrait'
+createRoot(document.getElementById('root')!).render(reviewingPortrait
+  ? <RendererBoundary><Suspense fallback={null}><PortraitReview /></Suspense></RendererBoundary>
+  : <Shrine />)
