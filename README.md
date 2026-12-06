@@ -2,7 +2,7 @@
 
 Standalone Vite project for the Primordial Shrine portfolio. From this directory run `npm ci`, `npm run dev`, `npm run typecheck`, `npm test` (Node 22.13+), and `npm run build`. Preview the production output with `npm run preview`. The permanent creative and engineering specification is the [Shrine Master Plan](https://dileep12072024-sudo.github.io/primordial-nexus/#primordial-shrine/prompts).
 
-The empty scene renders pure black. The development-only query `?inspect` displays the normalized timeline position. ScrollTrigger measures the track from top/top to bottom/bottom. A frame depends solely on that position. Static input leaves the demand-rendered scene still. Reduced motion selects frame zero and removes the extended track. WebGL failure retains an accessible black fallback. The React Three Fiber group reserves the subject position for reviewed work.
+The optional foundation view at `?review=foundation` renders pure black. The development-only query `?inspect` displays the normalized timeline position. ScrollTrigger measures the track from top/top to bottom/bottom. A frame depends solely on that position. Static input leaves the demand-rendered scene still. Reduced motion selects frame zero and removes the extended track. WebGL failure retains an accessible black fallback. The React Three Fiber group reserves the subject position for reviewed work.
 
 ## Asset and camera contracts
 
@@ -17,10 +17,12 @@ Register reviewed original assets in src/assets.ts with a deployable URL, creato
 
 The phase preview is deployed from main by the Pages workflow. Relative build URLs keep assets under the project path.
 
-## Phase 02B private portrait review
+## Public opening film
 
-Open the standard Shrine URL and select the approved square original on your device. The optional Remember setting stores it in this browser profile so refreshing replays the sequence. Close portrait removes the stored file. The opening plays once: a fixed camera holds on separated fingers, the thumbs settle, then the upper fingertips meet. The camera pulls back to the bowed head. Pause or scroll to take control. Scroll to the lowered head, or use the browser’s keyboard scrolling. Reduced motion displays the whole portrait. The viewer decodes and composites the selected image locally and releases its object URL on close. Originals and derived captures belong outside public Git checkouts.
+The standard URL and the earlier portrait-review URL play the same original 7.5-second cel-animation study. The first frame ships with the page. Muted playback runs once where permitted. Scroll or use the keyboard to take over and reverse the timeline. The playback control also supports pause and replay. Reduced motion opens on the settled pose. All media is served from this GitHub Pages project.
 
-This review projects one portrait onto a depth surface with a perspective camera. Its movement is deliberately small because a front image does not contain hidden surfaces. Facial light and visible hand contacts come from the portrait. A matching articulated model and an original voice recording are required for release, turn and voice-synchronized eye animation. The nine-view collage is exploratory.
+The exposure sheet in `art/acting.cjs` controls the reach, contact, release, head turn and recovery. The vector drawings in `art/` shape the hands, forearms, clothing, hair and face for each frame. The renderer interpolates authored poses, projects the foreground and torso at different depths and encodes the sequence. Public media contains original line work. The user's private reference reel and supplied images stay off the public site.
 
-For repeatable visual checks, use the project-local `shrine-reference-review` skill.
+The production build consumes the committed files in `public/film/`. To reproduce the master, install Sharp 0.35.5 locally in an offline tools directory, point `SHARP_MODULE` at that module and run `node tools/render-cels.cjs` with FFmpeg on PATH. For the fixed-camera pose sheet, run `node tools/render-cels.cjs --proof /tmp/acting.jpg`.
+
+For deployment checks run `node tools/check-public-opening.cjs <site-url> <evidence-directory>` with Playwright installed and Chromium available. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_BINARY` to use an existing installation. The film is an illustrated motion study for review. The original voice and an articulated 3D character remain future asset work.

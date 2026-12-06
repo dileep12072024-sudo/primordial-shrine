@@ -8,3 +8,18 @@ main { height: 200vh; height: 200svh; }
 .sound button, .sound summary { font: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid silver; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { main { height: 100vh; height: 100svh; } }
+
+.opening { height: 240vh; height: 240svh; background: #000; }
+.theatre { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr); place-items: center; background: #000; }
+.screen { position: relative; width: min(100vw,100vh); width: min(100vw,100svh); aspect-ratio: 1; overflow: hidden; }
+.screen video,.screen img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.screen .still { position: absolute; inset: 0; }
+.credits { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 2.5rem clamp(1.15rem,4vw,4rem) max(1.15rem,env(safe-area-inset-bottom)); background: linear-gradient(transparent,#000b); color: #e7e6e3; }
+.credits h1 { margin: 0; font: normal clamp(1.1rem,2.3vw,1.8rem)/1.15 Georgia,serif; letter-spacing: -.035em; }
+.credits button { min-height: 44px; display: inline-flex; align-items: center; gap: .55em; background: #080808bd; border: 1px solid #ffffff38; color: inherit; border-radius: 100px; padding: 0 1rem; font: 500 .8rem system-ui,sans-serif; cursor: pointer; }
+.credits svg { width: 1em; height: 1em; }
+.credits button:hover { border-color: #aaa; }
+@media (prefers-reduced-motion: reduce) { .opening { height: 100vh; height: 100svh; } }
+@media (max-aspect-ratio: 3/4) {
+  .screen { width: min(124vw,92svh); }
+}
